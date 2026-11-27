@@ -25,6 +25,7 @@ const modes = [
   { id: 'transit', label: 'Транспорт' },
   { id: 'walking', label: 'Пішки' },
 ];
+const dirAny = `https://www.google.com/maps/dir/?api=1&destination=${enc(hall.query)}`; // phones: Google Maps asks how to travel
 const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destination=${enc(hall.query)}&travelmode=${mode}`;
 ---
 <Page
@@ -81,7 +82,7 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
               <button type="button" role="radio" class="mono" data-mode={m.id} data-href={dir(m.id)} aria-checked={i === 0 ? 'true' : 'false'}>{m.label}</button>
             ))}
           </div>
-          <a class="btn" id="routeBtn" href={dir('driving')} target="_blank" rel="noopener"><span>Прокласти маршрут</span><span class="arr">↗</span></a>
+          <a class="btn" id="routeBtn" href={dir('driving')} data-any={dirAny} target="_blank" rel="noopener"><span>Прокласти маршрут</span><span class="arr">↗</span></a>
           <button type="button" class="link" data-copy={`Бровари, ${hall.address}, ${hall.name}`} data-done="Адресу скопійовано ✓">Копіювати адресу</button>
         </div>
       </article>
@@ -184,12 +185,19 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
 
   // Travel mode switch for the route button and the pin on the map
   const pin = document.getElementById('mapPin') as HTMLAnchorElement;
+  // On phones the travel-mode switch is hidden: the route opens without a mode and the visitor picks it in Google Maps
+  const phone = matchMedia('(max-width: 980px)');
+  const syncRoute = () => {
+    const picked = document.querySelector<HTMLElement>('.modes [aria-checked="true"]')?.dataset.href;
+    const href = phone.matches ? routeBtn.dataset.any! : picked ?? routeBtn.dataset.any!;
+    routeBtn.href = href; pin.href = href;
+  };
   const routeBtn = document.getElementById('routeBtn') as HTMLAnchorElement;
   document.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.modes button').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
-    routeBtn.href = b.dataset.href!;
-    pin.href = b.dataset.href!;
+    syncRoute();
   }));
+  phone.addEventListener('change', syncRoute); syncRoute();
 
   // The Google map sets Google's cookies, so it loads only with the visitor's "maps" consent,
   // and only once it is on screen (Google's embed may skip drawing tiles if it starts hidden).
@@ -255,6 +263,7 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
   .map-pin:hover .map-pin-sq { background: var(--red-deep, #d6202d); transform: translateY(-3px); }
   .map-pin:hover .map-pin-sq::after { border-top-color: var(--red-deep, #d6202d); }
   .map-pin:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  @media (max-width: 980px) { .route .modes { display: none; } }
   .radar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 1; pointer-events: none; }
   .radar i { position: absolute; left: -90px; top: -110px; width: 180px; height: 180px; border: 2px solid var(--red); border-radius: 50%; opacity: 0; animation: radar 3s ease-out infinite; }
   .radar i:nth-child(2) { animation-delay: 1s; } .radar i:nth-child(3) { animation-delay: 2s; }
