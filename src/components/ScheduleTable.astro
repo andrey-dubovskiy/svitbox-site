@@ -44,24 +44,27 @@ const byDay = days.map((_, i) =>
       </tbody>
     </table>
 
-    <div class="tt-m">
-      <div class="tt-tabs" role="tablist" aria-label="День тижня">
-        {days.map((d, i) => (
-          <button type="button" role="tab" class="mono" data-tab={i + 1} aria-selected={i === 0 ? 'true' : 'false'}>{d}</button>
-        ))}
-      </div>
-      {byDay.map((list, i) => (
-        <ol class="tt-day" data-panel={i + 1} hidden={i !== 0} aria-label={daysFull[i]}>
-          {list.map((g) => (
-            <li data-day={i + 1} data-from={g.from} data-to={g.to} data-amin={g.ages?.[0]} data-amax={g.ages?.[1]}>
-              <span class="t">{g.from}<i>–</i>{g.to}</span>
-              <span><b>{g.name}</b><span class="mono">{g.meta}</span>{g.note && <span class="tt-note mono">{g.note}</span>}</span>
-              {g.signup && <a class="tt-join-m" href="#signup" data-signup={g.signup} aria-label={`Записатись: ${g.name}`}>→</a>}
-            </li>
-          ))}
-        </ol>
+    <ul class="ttc" aria-label={`${track.title}: групи і дні тренувань`}>
+      {track.groups.map((g) => (
+        <li class="ttc-card" data-amin={g.ages?.[0]} data-amax={g.ages?.[1]}>
+          <div class="ttc-top">
+            <span><b>{g.name}</b><span class="mono">{g.meta}</span></span>
+            <span class="ttc-t">{g.from}<i>–</i>{g.to}</span>
+          </div>
+          <ol class="ttc-days" aria-label={`Дні: ${g.days.map((d) => daysFull[d - 1]).join(', ')}`}>
+            {days.map((d, i) => g.days.includes(i + 1)
+              ? <li class="on mono" data-wd={i + 1} data-day={i + 1} data-from={g.from} data-to={g.to}>{d}</li>
+              : <li class="mono" data-wd={i + 1} aria-hidden="true">{d}</li>)}
+          </ol>
+          {(g.note || g.signup) && (
+            <div class="ttc-foot">
+              {g.note && <span class="tt-note mono">{g.note}</span>}
+              {g.signup && <a class="tt-join mono" href="#signup" data-signup={g.signup}>Записатись <span aria-hidden="true">→</span></a>}
+            </div>
+          )}
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -87,10 +90,10 @@ const byDay = days.map((_, i) =>
   .tt thead th.today { color: var(--red); border-bottom-color: var(--red); }
   .tt thead th.today::after { content: " · сьогодні"; }
   /* Training happening right now / next one today */
-  .tt td.live, .tt-day li.live { background: var(--red); color: var(--fg); }
-  .tt td.live .t i, .tt-day li.live .t i { color: var(--fg); }
+  .tt td.live { background: var(--red); color: var(--fg); }
+  .tt td.live .t i { color: var(--fg); }
   .tt td.live .t::after { content: "Зараз"; display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-top: 4px; }
-  .tt td.next, .tt-day li.next { box-shadow: inset 0 0 0 1px var(--red); }
+  .tt td.next { box-shadow: inset 0 0 0 1px var(--red); }
   .tt td.next .t::after { content: "Наступне"; display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-top: 4px; color: var(--red); }
 
   .tt-join { display: inline-flex; gap: 6px; margin-top: 10px; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--red); padding-bottom: 2px; transition: opacity var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
@@ -98,29 +101,33 @@ const byDay = days.map((_, i) =>
   .tt-join:hover { color: var(--red); }
   .tt-note { display: block; margin-top: 8px; font-size: 11px; color: var(--red) !important; }
   /* Age picker result */
-  .tt tr.dim, .tt-day li.dim { opacity: .28; }
-  .tt tr.match th b, .tt-day li.match b { color: var(--red); }
+  .tt tr.dim { opacity: .28; }
+  .tt tr.match th b { color: var(--red); }
   .tt tr.match { background: rgba(255,41,54,.06); }
   .tt tr { transition: opacity var(--t) var(--ease-out), background var(--t) var(--ease-out); }
-  .tt-m { display: none; }
+  .ttc { display: none; }
   @media (max-width: 980px) {
     .tt { display: none; }
-    .tt-m { display: block; }
-    .tt-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); margin-bottom: 8px; }
-    .tt-tabs button {
-      height: 52px; background: none; color: var(--muted); border: 0; border-right: 1px solid var(--line); cursor: pointer; position: relative;
-    }
-    .tt-tabs button:last-child { border-right: 0; }
-    .tt-tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); }
-    .tt-tabs button.today::after { content: ""; position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; background: var(--red); }
-    .tt-day { list-style: none; margin: 0; padding: 0; }
-    .tt-day li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 12px; border-bottom: 1px solid var(--line); }
-    .tt-day .t { font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums; }
-    .tt-day .t i { font-style: normal; color: var(--muted); }
-    .tt-day b { display: block; font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; }
-    .tt-day .mono { color: var(--muted); font-size: 11px; }
-    .tt-day li.live .mono { color: var(--fg); }
-    .tt-join-m { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); }
-    .tt-day li.match .tt-join-m { background: var(--fg); color: var(--bg); }
+    .ttc { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .ttc-card { padding: 20px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; transition: opacity var(--t) var(--ease-out); }
+    .ttc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .ttc-top > span:first-child { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ttc-top b { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(24px, 6.4vw, 34px); line-height: .95; overflow-wrap: anywhere; }
+    .ttc-top .mono { color: var(--muted); font-size: 12px; }
+    .ttc-t { font-family: var(--mono); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 4px; }
+    .ttc-t i { font-style: normal; color: var(--muted); margin-inline: 2px; }
+    .ttc-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .ttc-days li { position: relative; height: 40px; display: grid; place-items: center; font-size: 13px; border: 1px solid var(--line); color: rgba(244,244,242,.32); }
+    .ttc-days li.on { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 500; }
+    .ttc-days li.today::after { content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; background: var(--red); }
+    .ttc-days li.on.live { background: var(--red); border-color: var(--red); color: var(--fg); }
+    .ttc-days li.on.next { box-shadow: 0 0 0 2px var(--red); }
+    .ttc-card:has(.live) .ttc-t::after { content: "Зараз"; display: block; text-align: right; margin-top: 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+    .ttc-card:has(.next) .ttc-t::after { content: "Сьогодні"; display: block; text-align: right; margin-top: 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+    .ttc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+    .ttc-foot .tt-note { margin-top: 0; }
+    .ttc-foot .tt-join { margin-top: 0; font-size: 12px; color: var(--fg); min-height: 32px; align-items: center; }
+    .ttc-card.dim { opacity: .28; }
+    .ttc-card.match .ttc-top b { color: var(--red); }
   }
 </style>

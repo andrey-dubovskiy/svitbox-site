@@ -15,7 +15,7 @@ export const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); r
 export function highlight() {
   const { day, min } = kyivNow();
   document.querySelectorAll('.tt [data-day]').forEach((el) => el.classList.toggle('today', +(el as HTMLElement).dataset.day! === day));
-  document.querySelectorAll('.tt-tabs [data-tab]').forEach((el) => el.classList.toggle('today', +(el as HTMLElement).dataset.tab! === day));
+  document.querySelectorAll('.ttc-days [data-wd]').forEach((el) => el.classList.toggle('today', +(el as HTMLElement).dataset.wd! === day));
   const cells = [...document.querySelectorAll<HTMLElement>('[data-from][data-day]')];
   cells.forEach((c) => c.classList.remove('live', 'next'));
   const today = cells.filter((c) => +c.dataset.day! === day);
@@ -24,14 +24,4 @@ export function highlight() {
   const first = Math.min(...upcoming.map((c) => toMin(c.dataset.from!)));
   upcoming.forEach((c) => { if (toMin(c.dataset.from!) === first) c.classList.add('next'); });
   return day;
-}
-
-// Day tabs on phones: all tables switch together; opens on today (Monday at the weekend).
-export function initTabs(startDay: number) {
-  const select = (d: number) => {
-    document.querySelectorAll<HTMLElement>('.tt-tabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.tab! === d)));
-    document.querySelectorAll<HTMLElement>('.tt-day').forEach((p) => { p.hidden = +p.dataset.panel! !== d; });
-  };
-  document.querySelectorAll<HTMLElement>('.tt-tabs [data-tab]').forEach((b) => b.addEventListener('click', () => select(+b.dataset.tab!)));
-  select(startDay >= 1 && startDay <= 5 ? startDay : 1);
 }

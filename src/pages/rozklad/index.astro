@@ -57,9 +57,8 @@ import { link } from '../../lib/util';
 </Page>
 
 <script>
-  import { highlight, initTabs } from '../../scripts/schedule-live';
-  const day = highlight();
-  initTabs(day);
+  import { highlight } from '../../scripts/schedule-live';
+  highlight();
   setInterval(highlight, 30000);
 </script>
 
