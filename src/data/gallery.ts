@@ -17,6 +17,18 @@ const p = (file: string, cap: string): GalleryItem => ({ file, cat: file.split('
 const v = (file: string, cat: string, cap: string): GalleryItem => ({ file, cat, cap, video: true });
 
 export const gallery: GalleryItem[] = [
+  // FIRST PUNCH 2026, 14 листопада 2026 — newest first
+  p('turnir-13-first-punch-komanda-v-zali', 'FIRST PUNCH 2026: учасники матчевої зустрічі в залі клубу'),
+  v('turnir-23-first-punch-vidkryttia-video', 'turnir', 'FIRST PUNCH 2026: відкриття і вихід боксерів'),
+  p('turnir-15-first-punch-peremozhets-z-trenerom', 'FIRST PUNCH 2026: переможець з медаллю і тренер'),
+  p('turnir-19-first-punch-dity-z-medaliamy', 'FIRST PUNCH 2026: юні боксери з медалями'),
+  p('turnir-20-first-punch-bokserky-pislia-boiu', 'FIRST PUNCH 2026: оголошення результату бою'),
+  p('turnir-18-first-punch-boksery-v-rynhu', 'FIRST PUNCH 2026: боксери шикуються в рингу'),
+  p('turnir-14-first-punch-komanda-z-medaliamy', 'FIRST PUNCH 2026: команда з медалями'),
+  p('turnir-16-first-punch-uchasnyky-z-kubkamy', 'FIRST PUNCH 2026: команди з кубками'),
+  p('turnir-17-first-punch-trenery-komand', 'FIRST PUNCH 2026: тренери команд з кубками'),
+  p('turnir-22-first-punch-kubok-treneru', 'FIRST PUNCH 2026: кубок тренеру команди'),
+  p('turnir-21-first-punch-kvity-pryvitannia', 'FIRST PUNCH 2026: привітання з квітами'),
   p('komanda-08-dity-z-medaliamy-v-zali', 'Діти клубу з медалями в рингу залу «Світ Боксу», СК «Манеж»'),
   p('fotosesiia-05-khlopchyk-rukavychky-ryng', 'Юний боксер у червоних рукавичках у рингу'),
   v('trenuvannia-06-trener-i-bokser-u-rynhu', 'trenuvannia', 'Тренування в рингу'),

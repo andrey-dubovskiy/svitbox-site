@@ -4,6 +4,34 @@
 export const upcoming: { date: string; title: string; text: string }[] = [];
 
 const c = (f: string) => `img/club/${f}.jpg`;
+
+// Latest event report on top of the page. Photos open in the viewer; the video plays there too.
+export const report = {
+  date: '14 листопада 2026', place: 'Зал «Світ Боксу», Бровари',
+  title: 'FIRST PUNCH 2026',
+  lead: 'Матчева зустріч на базі нашого клубу, яка обʼєднала понад 100 боксерів.',
+  text: [
+    'У заході взяли участь команди Києва, Київської та Чернігівської областей і Броварського району. День справжнього боксу, спортивного духу, характеру та нових перемог!',
+    'FIRST PUNCH — перший крок до великих перемог. Разом розвиваємо бокс!',
+  ],
+  stats: [
+    { n: '100+', label: 'боксерів' },
+    { n: '4', label: 'команди регіонів' },
+  ],
+  video: { file: 'turnir-23-first-punch-vidkryttia-video', cap: 'FIRST PUNCH 2026: відкриття і вихід боксерів' },
+  photos: [
+    { src: c('turnir-13-first-punch-komanda-v-zali'), alt: 'Учасники матчевої зустрічі FIRST PUNCH 2026 у залі «Світ Боксу» в Броварах' },
+    { src: c('turnir-15-first-punch-peremozhets-z-trenerom'), alt: 'Переможець FIRST PUNCH 2026 з медаллю і тренер клубу' },
+    { src: c('turnir-19-first-punch-dity-z-medaliamy'), alt: 'Юні боксери з медалями та суддя після боїв FIRST PUNCH 2026' },
+    { src: c('turnir-20-first-punch-bokserky-pislia-boiu'), alt: 'Суддя оголошує результат бою двох боксерок на FIRST PUNCH 2026' },
+    { src: c('turnir-18-first-punch-boksery-v-rynhu'), alt: 'Боксери в червоній і синій формі шикуються в рингу перед боями' },
+    { src: c('turnir-14-first-punch-komanda-z-medaliamy'), alt: 'Команда «Світу Боксу» з медалями після турніру FIRST PUNCH 2026' },
+    { src: c('turnir-16-first-punch-uchasnyky-z-kubkamy'), alt: 'Представники команд з кубками в рингу клубу «Світ Боксу»' },
+    { src: c('turnir-17-first-punch-trenery-komand'), alt: 'Тренери команд-учасниць з кубками FIRST PUNCH 2026' },
+    { src: c('turnir-22-first-punch-kubok-treneru'), alt: 'Вручення кубка тренеру команди на FIRST PUNCH 2026' },
+    { src: c('turnir-21-first-punch-kvity-pryvitannia'), alt: 'Привітання з квітами в день FIRST PUNCH 2026' },
+  ],
+};
 export const eventKinds = [
   {
     id: 'profi', tag: 'Ринг · професіонали', title: 'Вечори професійного боксу',

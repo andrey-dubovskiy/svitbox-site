@@ -3,7 +3,7 @@
 import Page from '../../layouts/Page.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import RingCard from '../../components/RingCard.astro';
-import { eventKinds, upcoming } from '../../data/events';
+import { eventKinds, upcoming, report } from '../../data/events';
 import { socials, site } from '../../data/site';
 import { asset, link } from '../../lib/util';
 const thumb = (src: string) => src.replace('img/club/', 'img/club/thumb/').replace('.jpg', '.webp');
@@ -33,6 +33,35 @@ const ig = socials.find((s) => /instagram/i.test(s.href));
           {ig && <a class="btn" href={ig.href} target="_blank" rel="noopener"><span>Instagram клубу</span><span class="arr">↗</span></a>}
           <a class="link" href={site.messengers.telegram}>Telegram-канал <span class="todo">&nbsp;[посилання]</span></a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk evr" aria-labelledby="evrH">
+    <div class="wrap">
+      <div class="evr-top">
+        <div class="evr-text">
+          <span class="mono ev-tag"><span class="n">Останній раунд</span> · {report.date} · {report.place}</span>
+          <h2 class="evr-h" id="evrH" data-punch>{report.title}</h2>
+          <p class="evr-lead">{report.lead}</p>
+          <ul class="evr-stats">
+            {report.stats.map((s) => <li><b>{s.n}</b><span class="mono">{s.label}</span></li>)}
+          </ul>
+          {report.text.map((t) => <p class="ev-read">{t}</p>)}
+          <a class="link-inline mono" href={link('galereya/#turnir')}>Усі фото турнірів у галереї →</a>
+        </div>
+        <figure class="ph photo evr-video" data-video={asset(`video/${report.video.file}.mp4`)} data-cap={report.video.cap} tabindex="0" role="button" aria-label={`Дивитись відео: ${report.video.cap}`}>
+          <img src={asset(`video/${report.video.file}.webp`)} alt={report.video.cap} loading="lazy" decoding="async" />
+          <span class="evr-play" aria-hidden="true">▶</span>
+          <figcaption class="mono">Відео · 15 с</figcaption>
+        </figure>
+      </div>
+      <div class="evr-grid">
+        {report.photos.map((ph, k) => (
+          <figure class:list={['ph', 'photo', `evr-ph-${k}`]} data-full={asset(ph.src)} data-cap={ph.alt} tabindex="0">
+            <img src={asset(thumb(ph.src))} alt={ph.alt} loading="lazy" decoding="async" />
+          </figure>
+        ))}
       </div>
     </div>
   </section>
@@ -72,6 +101,25 @@ const ig = socials.find((s) => /instagram/i.test(s.href));
   .ev-up li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .ev-up .n { color: var(--red); grid-row: span 2; }
 
+  .evr { border-top: 1px solid var(--line); }
+  .evr-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .evr-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .evr-h { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(56px, 8vw, 140px); line-height: .85; text-transform: uppercase; overflow-wrap: anywhere; }
+  .evr-lead { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; margin: 0; max-width: 28em; }
+  .evr-stats { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; border-block: 1px solid var(--line); }
+  .evr-stats li { display: flex; flex-direction: column; gap: 4px; padding: 16px 32px 16px 0; margin-right: 32px; border-right: 1px solid var(--line); }
+  .evr-stats li:last-child { border-right: 0; }
+  .evr-stats b { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(44px, 4.4vw, 72px); line-height: .9; color: var(--red); }
+  .evr-stats .mono { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .evr-video { position: relative; margin: 0; aspect-ratio: 9 / 16; max-height: 78vh; cursor: pointer; justify-self: end; width: 100%; max-width: 420px; }
+  .evr-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; background: var(--red); color: var(--fg); font-size: 24px; z-index: 2; transition: transform var(--t) var(--ease-out); }
+  .evr-video:hover .evr-play { transform: scale(1.08); }
+  .evr-video figcaption { position: absolute; left: 12px; bottom: 10px; z-index: 2; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  .evr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(140px, 15vw, 230px); gap: 10px; margin-top: clamp(32px, 4vw, 56px); }
+  .evr-grid .ph { margin: 0; cursor: zoom-in; }
+  .evr-ph-0 { grid-column: span 2; grid-row: span 2; }
+  .evr-ph-1, .evr-ph-3 { grid-row: span 2; }
+  .evr-ph-4 { grid-column: span 2; }
   .ev-list { padding-top: 0; }
   .ev { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(40px, 6vw, 88px); border-top: 1px solid var(--line); }
   .ev.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -90,5 +138,10 @@ const ig = socials.find((s) => /instagram/i.test(s.href));
     .ev.flip .ev-photos { order: 0; }
     .ev-photos { aspect-ratio: 4 / 3; gap: 6px; }
     .ev-links .btn { width: 100%; justify-content: space-between; }
+    .evr-top { grid-template-columns: minmax(0, 1fr); }
+    .evr-video { justify-self: stretch; max-width: none; aspect-ratio: 4 / 5; max-height: none; }
+    .evr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 44vw; grid-auto-flow: dense; gap: 6px; }
+    .evr-grid .ph { grid-row: auto; grid-column: auto; }
+    .evr-grid .evr-ph-0, .evr-grid .evr-ph-4 { grid-column: span 2; }
   }
 </style>
