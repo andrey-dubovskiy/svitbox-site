@@ -1,0 +1,55 @@
+---
+// "Back to top" button: a white square with an arrow on the right edge. Shows after the first screen;
+// the red strip along its bottom fills with the reading progress. Above the phone sign-up bar.
+---
+<button type="button" class="totop" id="totop" aria-label="Нагору сторінки" hidden>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20V5M5 11.5 12 4.5l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+  <span class="totop-l mono" aria-hidden="true">Нагору</span>
+  <i class="totop-p" aria-hidden="true"></i>
+</button>
+
+<style is:global>
+  .totop {
+    position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 29;
+    width: 64px; height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    background: var(--fg); color: var(--bg); border: 0; cursor: pointer; overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.55);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity var(--t) var(--ease-out), transform var(--t) var(--ease-out), background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  }
+  .totop[hidden] { display: none; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop-l { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .totop-p { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--red); transform-origin: left; transform: scaleX(0); }
+  .totop:hover { background: var(--red-deep, #d6202d); color: var(--fg); }
+  .totop:hover .totop-p { background: var(--fg); }
+  .totop:hover svg { animation: totop-hop .5s var(--ease-out); }
+  .totop:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  @keyframes totop-hop { 40% { transform: translateY(-5px); } }
+  @media (max-width: 980px) {
+    .totop { width: 52px; height: 52px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .totop-l { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .totop:hover svg { animation: none; } }
+</style>
+
+<script>
+  const btn = document.getElementById('totop') as HTMLButtonElement;
+  const bar = btn.querySelector<HTMLElement>('.totop-p')!;
+  btn.hidden = false;
+  let raf = 0;
+  function update() {
+    raf = 0;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    btn.classList.toggle('show', y > innerHeight * 0.9);
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update);
+  update();
+  btn.addEventListener('click', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    btn.blur();
+  });
+</script>
