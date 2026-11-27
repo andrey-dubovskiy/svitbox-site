@@ -53,7 +53,7 @@ const ig = socials.find((s) => /instagram/i.test(s.href));
         <figure class="ph photo evr-video" data-video={asset(`video/${report.video.file}.mp4`)} data-cap={report.video.cap} tabindex="0" role="button" aria-label={`Дивитись відео: ${report.video.cap}`}>
           <img src={asset(`video/${report.video.file}.webp`)} alt={report.video.cap} loading="lazy" decoding="async" />
           <span class="evr-play" aria-hidden="true">▶</span>
-          <figcaption class="mono">Відео · 15 с</figcaption>
+          <figcaption class="mono">Відео · {report.video.len}</figcaption>
         </figure>
       </div>
       <div class="evr-grid">

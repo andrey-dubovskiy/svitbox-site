@@ -19,7 +19,7 @@ const v = (file: string, cat: string, cap: string): GalleryItem => ({ file, cat,
 export const gallery: GalleryItem[] = [
   // FIRST PUNCH 2026, 14 листопада 2026 — newest first
   p('turnir-13-first-punch-komanda-v-zali', 'FIRST PUNCH 2026: учасники матчевої зустрічі в залі клубу'),
-  v('turnir-23-first-punch-vidkryttia-video', 'turnir', 'FIRST PUNCH 2026: відкриття і вихід боксерів'),
+  v('turnir-24-first-punch-video', 'turnir', 'FIRST PUNCH 2026: відео з турніру'),
   p('turnir-15-first-punch-peremozhets-z-trenerom', 'FIRST PUNCH 2026: переможець з медаллю і тренер'),
   p('turnir-19-first-punch-dity-z-medaliamy', 'FIRST PUNCH 2026: юні боксери з медалями'),
   p('turnir-20-first-punch-bokserky-pislia-boiu', 'FIRST PUNCH 2026: оголошення результату бою'),

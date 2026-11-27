@@ -18,7 +18,7 @@ export const report = {
     { n: '100+', label: 'боксерів' },
     { n: '4', label: 'команди регіонів' },
   ],
-  video: { file: 'turnir-23-first-punch-vidkryttia-video', cap: 'FIRST PUNCH 2026: відкриття і вихід боксерів' },
+  video: { file: 'turnir-24-first-punch-video', cap: 'FIRST PUNCH 2026: відео з турніру', len: '1 хв' },
   photos: [
     { src: c('turnir-13-first-punch-komanda-v-zali'), alt: 'Учасники матчевої зустрічі FIRST PUNCH 2026 у залі «Світ Боксу» в Броварах' },
     { src: c('turnir-15-first-punch-peremozhets-z-trenerom'), alt: 'Переможець FIRST PUNCH 2026 з медаллю і тренер клубу' },
