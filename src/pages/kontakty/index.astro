@@ -55,6 +55,10 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
       <iframe title={`Карта: ${hall.name}, ${hall.address}`} referrerpolicy="no-referrer-when-downgrade" tabindex="-1"
         data-src={`https://maps.google.com/maps?q=${enc(hall.query)}&z=16&hl=uk&output=embed`}></iframe>
       <span class="radar" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="map-pin" id="mapPin" href={dir('driving')} target="_blank" rel="noopener" hidden>
+        <span class="map-pin-sq" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
+        <span class="map-pin-l mono">Маршрут до залу</span>
+      </a>
       <button type="button" class="map-shield" id="mapShield"><span class="mono">Натисніть, щоб рухати карту</span></button>
     </div>
 
@@ -178,11 +182,13 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
   }
   status(); setInterval(status, 30000);
 
-  // Travel mode switch for the route button
+  // Travel mode switch for the route button and the pin on the map
+  const pin = document.getElementById('mapPin') as HTMLAnchorElement;
   const routeBtn = document.getElementById('routeBtn') as HTMLAnchorElement;
   document.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.modes button').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
     routeBtn.href = b.dataset.href!;
+    pin.href = b.dataset.href!;
   }));
 
   // The Google map sets Google's cookies, so it loads only with the visitor's "maps" consent,
@@ -191,6 +197,7 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
   const gate = document.getElementById('mapGate')!;
   const startMap = () => {
     gate.hidden = true; frame.parentElement!.classList.remove('gated');
+    pin.hidden = false;
     const mio = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) { frame.src = frame.dataset.src!; mio.disconnect(); }
     }, { rootMargin: '0px 0px -10% 0px' });
@@ -239,6 +246,15 @@ const dir = (mode: string) => `https://www.google.com/maps/dir/?api=1&destinatio
   .map-shield:hover span, .map-shield:focus-visible span { opacity: 1; transform: none; }
   .mapx-map.live .map-shield { pointer-events: none; }
   .mapx-map.live .map-shield span { opacity: 0; }
+  /* Our own clickable marker over Google's pin (the embed can't link its pin): opens directions */
+  .map-pin { position: absolute; left: 50%; top: 50%; z-index: 4; display: flex; align-items: center; transform: translate(-26px, -76px); text-decoration: none; }
+  .map-pin[hidden] { display: none; }
+  .map-pin-sq { position: relative; width: 52px; height: 52px; display: grid; place-items: center; background: var(--red); color: var(--fg); box-shadow: 0 12px 30px rgba(0,0,0,.55); transition: background var(--t-fast) var(--ease-out), transform var(--t) var(--ease-out); }
+  .map-pin-sq::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -9px; border: 9px solid transparent; border-top: 12px solid var(--red); border-bottom: 0; transition: border-color var(--t-fast) var(--ease-out); }
+  .map-pin-l { margin-left: 10px; background: var(--fg); color: var(--bg); padding: 10px 12px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.55); }
+  .map-pin:hover .map-pin-sq { background: var(--red-deep, #d6202d); transform: translateY(-3px); }
+  .map-pin:hover .map-pin-sq::after { border-top-color: var(--red-deep, #d6202d); }
+  .map-pin:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   .radar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 1; pointer-events: none; }
   .radar i { position: absolute; left: -90px; top: -110px; width: 180px; height: 180px; border: 2px solid var(--red); border-radius: 50%; opacity: 0; animation: radar 3s ease-out infinite; }
   .radar i:nth-child(2) { animation-delay: 1s; } .radar i:nth-child(3) { animation-delay: 2s; }
